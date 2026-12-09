@@ -243,7 +243,7 @@ const Hero = ({ profile }) => {
                 }}
                 className="hidden md:block absolute bottom-20 left-0 text-[15vw] lg:text-[20vw] font-black text-white whitespace-nowrap pointer-events-none select-none overflow-hidden"
             >
-                ENGINEER ARCHITECT CREATOR
+                {profile?.heroBackgroundText || 'ENGINEER ARCHITECT CREATOR'}
             </motion.div>
         </div>
     );

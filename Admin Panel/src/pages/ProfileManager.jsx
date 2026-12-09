@@ -18,6 +18,11 @@ export default function ProfileManager() {
   const [about, setAbout] = useState('')
   const [heroIntro, setHeroIntro] = useState('')
   const [heroBadge, setHeroBadge] = useState('')
+  const [heroBackgroundText, setHeroBackgroundText] = useState('')
+  const [aboutTag, setAboutTag] = useState('')
+  const [aboutQuote, setAboutQuote] = useState('')
+  const [hireMeText, setHireMeText] = useState('')
+  const [footerText, setFooterText] = useState('')
   const [photoFile, setPhotoFile] = useState(null)
   const [photoPreview, setPhotoPreview] = useState(null)
   const [docId, setDocId] = useState('main')
@@ -45,6 +50,11 @@ export default function ProfileManager() {
         setAbout(data.about || '')
         setHeroIntro(data.heroIntro || '')
         setHeroBadge(data.heroBadge || '')
+        setHeroBackgroundText(data.heroBackgroundText || '')
+        setAboutTag(data.aboutTag || '')
+        setAboutQuote(data.aboutQuote || '')
+        setHireMeText(data.hireMeText || '')
+        setFooterText(data.footerText || '')
         setPhotoPreview(data.photoURL || null)
         setResumePreview(data.resumeURL || null)
         setResumeName(data.resumeName || '')
@@ -67,6 +77,11 @@ export default function ProfileManager() {
     setAbout('')
     setHeroIntro('')
     setHeroBadge('')
+    setHeroBackgroundText('')
+    setAboutTag('')
+    setAboutQuote('')
+    setHireMeText('')
+    setFooterText('')
     if (photoPreview && photoPreview.startsWith('blob:')) { URL.revokeObjectURL(photoPreview) }
     setPhotoFile(null)
     setPhotoPreview(null)
@@ -90,7 +105,7 @@ export default function ProfileManager() {
     setLoading(true)
     try {
       const id = docId || (user?.uid || 'main')
-      const payload = { firstName, lastName, position, address, email, mobile, dob, about, heroIntro, heroBadge }
+      const payload = { firstName, lastName, position, address, email, mobile, dob, about, heroIntro, heroBadge, heroBackgroundText, aboutTag, aboutQuote, hireMeText, footerText }
 
       // upload image to Cloudinary first (if provided)
       let uploaded = null
@@ -287,6 +302,65 @@ export default function ProfileManager() {
                 placeholder="Write a brief professional biography..."
                 rows={4}
               />
+            </div>
+
+            {/* Site Text */}
+            <div className="md:col-span-2 pt-4 border-t border-white/5 mt-2">
+              <h4 className="text-sm font-semibold text-white">Site Text</h4>
+              <p className="text-xs text-slate-500 mt-1">Leave a field empty to keep the default text shown in the placeholder.</p>
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Background Text</label>
+              <input
+                value={heroBackgroundText}
+                onChange={e => setHeroBackgroundText(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                placeholder="ENGINEER ARCHITECT CREATOR"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">About Photo Tag</label>
+              <input
+                value={aboutTag}
+                onChange={e => setAboutTag(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                placeholder="System Designer"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hire Me Button</label>
+              <input
+                value={hireMeText}
+                onChange={e => setHireMeText(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                placeholder="Hire Me"
+              />
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">About Quote</label>
+              <textarea
+                value={aboutQuote}
+                onChange={e => setAboutQuote(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-20"
+                placeholder="Technology is most powerful when it's invisible, empowering users through silent, scalable precision."
+                rows={2}
+              />
+              <p className="text-xs text-slate-500">Quotation marks are added automatically.</p>
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Footer Text</label>
+              <input
+                value={footerText}
+                onChange={e => setFooterText(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                placeholder="Crafted with Engineering Precision."
+              />
+              <p className="text-xs text-slate-500">Shown after "© year Your Name."</p>
             </div>
 
             <div className="space-y-2 md:col-span-2">
