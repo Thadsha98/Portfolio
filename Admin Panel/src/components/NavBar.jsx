@@ -63,7 +63,7 @@ export default function NavBar() {
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center gap-1">
-              {['Dashboard', 'Profile', 'Skills', 'Projects', 'Theme'].map((item) => (
+              {['Dashboard', 'Profile', 'Skills', 'Projects', 'Experience', 'Theme'].map((item) => (
                 <NavLink
                   key={item}
                   to={`/dashboard${item === 'Dashboard' ? '' : '/' + item.toLowerCase()}`}
@@ -117,9 +117,9 @@ export default function NavBar() {
         )}
 
         {/* Mobile Menu */}
-        <div className={`md:hidden bg-slate-900 border-t border-white/5 transition-all duration-300 ease-in-out origin-top ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+        <div className={`md:hidden bg-slate-900 border-t border-white/5 transition-all duration-300 ease-in-out origin-top ${isOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
           <div className="p-4 space-y-2">
-            {['Dashboard', 'Profile', 'Skills', 'Projects', 'Theme'].map((item) => (
+            {['Dashboard', 'Profile', 'Skills', 'Projects', 'Experience', 'Theme'].map((item) => (
               <NavLink
                 key={item}
                 onClick={() => setIsOpen(false)}

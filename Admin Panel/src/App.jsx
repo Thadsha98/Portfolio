@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard'
 import ProfileManager from './pages/ProfileManager'
 import SkillsManager from './pages/SkillsManager'
 import ProjectsManager from './pages/ProjectsManager'
+import ExperienceManager from './pages/ExperienceManager'
 import ThemeManager from './pages/ThemeManager'
 import NotFound from './pages/NotFound'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/dashboard/profile" element={<ProtectedRoute><ProfileManager /></ProtectedRoute>} />
         <Route path="/dashboard/skills" element={<ProtectedRoute><SkillsManager /></ProtectedRoute>} />
         <Route path="/dashboard/projects" element={<ProtectedRoute><ProjectsManager /></ProtectedRoute>} />
+        <Route path="/dashboard/experience" element={<ProtectedRoute><ExperienceManager /></ProtectedRoute>} />
         <Route path="/dashboard/theme" element={<ProtectedRoute><ThemeManager /></ProtectedRoute>} />
 
         <Route path="*" element={<NotFound />} />

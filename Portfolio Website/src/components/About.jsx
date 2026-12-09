@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
+import TechIcon from './TechIcon';
 
 const About = ({ profile, skills, technologies }) => {
     const theme = useTheme();
@@ -109,7 +110,8 @@ const About = ({ profile, skills, technologies }) => {
                                         }}
                                     >
                                         <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-                                        <span className="relative z-10 text-xs md:text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-300">
+                                        <span className="relative z-10 inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-300">
+                                            <TechIcon name={skill.name} size={16} />
                                             {skill.name}
                                         </span>
                                     </motion.div>
@@ -148,7 +150,8 @@ const About = ({ profile, skills, technologies }) => {
                                         }}
                                     >
                                         <div className="absolute inset-0 bg-gradient-to-r from-secondary/0 via-secondary/20 to-secondary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-                                        <span className="relative z-10 text-xs md:text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-300">
+                                        <span className="relative z-10 inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-300">
+                                            <TechIcon name={tech.name} size={16} />
                                             {tech.name}
                                         </span>
                                     </motion.div>

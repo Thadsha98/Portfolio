@@ -16,6 +16,8 @@ export default function ProfileManager() {
   const [mobile, setMobile] = useState('')
   const [dob, setDob] = useState('')
   const [about, setAbout] = useState('')
+  const [heroIntro, setHeroIntro] = useState('')
+  const [heroBadge, setHeroBadge] = useState('')
   const [photoFile, setPhotoFile] = useState(null)
   const [photoPreview, setPhotoPreview] = useState(null)
   const [docId, setDocId] = useState('main')
@@ -41,6 +43,8 @@ export default function ProfileManager() {
         setMobile(data.mobile || '')
         setDob(data.dob || '')
         setAbout(data.about || '')
+        setHeroIntro(data.heroIntro || '')
+        setHeroBadge(data.heroBadge || '')
         setPhotoPreview(data.photoURL || null)
         setResumePreview(data.resumeURL || null)
         setResumeName(data.resumeName || '')
@@ -61,6 +65,8 @@ export default function ProfileManager() {
     setMobile('')
     setDob('')
     setAbout('')
+    setHeroIntro('')
+    setHeroBadge('')
     if (photoPreview && photoPreview.startsWith('blob:')) { URL.revokeObjectURL(photoPreview) }
     setPhotoFile(null)
     setPhotoPreview(null)
@@ -84,7 +90,7 @@ export default function ProfileManager() {
     setLoading(true)
     try {
       const id = docId || (user?.uid || 'main')
-      const payload = { firstName, lastName, position, address, email, mobile, dob, about }
+      const payload = { firstName, lastName, position, address, email, mobile, dob, about, heroIntro, heroBadge }
 
       // upload image to Cloudinary first (if provided)
       let uploaded = null
@@ -248,6 +254,27 @@ export default function ProfileManager() {
                 onChange={e => setPosition(e.target.value)}
                 className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
                 placeholder="e.g. Senior Full Stack Developer"
+              />
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Badge</label>
+              <input
+                value={heroBadge}
+                onChange={e => setHeroBadge(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                placeholder="e.g. Available For Tech Innovation"
+              />
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Intro</label>
+              <textarea
+                value={heroIntro}
+                onChange={e => setHeroIntro(e.target.value)}
+                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-24"
+                placeholder="Short intro shown under your title on the home page..."
+                rows={3}
               />
             </div>
 

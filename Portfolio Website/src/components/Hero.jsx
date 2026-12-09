@@ -83,7 +83,7 @@ const Hero = ({ profile }) => {
                             ))}
                         </div>
                         <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-white/80">
-                            Available For Tech Innovation
+                            {profile?.heroBadge || 'Available For Tech Innovation'}
                         </span>
                     </motion.div>
 
@@ -150,7 +150,7 @@ const Hero = ({ profile }) => {
                         transition={{ delay: 0.6 }}
                         className="text-base md:text-lg text-slate-400 max-w-lg leading-relaxed font-medium pl-6 md:pl-8 py-2"
                     >
-                        Developing high-performance software with elegant architectures and immersive digital experiences. I believe in the intersection of code and art.
+                        {profile?.heroIntro || 'Developing high-performance software with elegant architectures and immersive digital experiences. I believe in the intersection of code and art.'}
                     </motion.p>
 
                     <motion.div
