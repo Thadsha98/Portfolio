@@ -7,18 +7,20 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import AllProjects from './pages/AllProjects';
 import AnimatedBackground from './components/AnimatedBackground';
 import SimpleCursor from './components/SimpleCursor';
 
-const Home = ({ profile, skills, technologies, projects }) => {
+const Home = ({ profile, skills, technologies, projects, experience }) => {
   return (
     <div className="relative z-10">
       <Hero profile={profile} />
       <div className="max-w-7xl mx-auto px-6 space-y-32 pb-32">
         <About profile={profile} skills={skills} technologies={technologies} />
+        <Experience experience={experience} />
         <Projects projects={projects} />
         <Contact profile={profile} />
       </div>
@@ -31,6 +33,7 @@ function App() {
   const [skills, setSkills] = useState([]);
   const [technologies, setTechnologies] = useState([]);
   const [projects, setProjects] = useState([]);
+  const [experience, setExperience] = useState([]);
   const [loading, setLoading] = useState(true);
   const location = useLocation();
 
@@ -60,6 +63,16 @@ function App() {
 
         const pSnap = await getDocs(collection(db, 'projects'));
         setProjects(pSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+
+        const eSnap = await getDocs(collection(db, 'experience'));
+        setExperience(
+          eSnap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => {
+              if (!!a.current !== !!b.current) return a.current ? -1 : 1;
+              return (b.startDate || '').localeCompare(a.startDate || '');
+            })
+        );
 
       } catch (err) {
         console.error("Fetch error:", err);
@@ -96,7 +109,7 @@ function App() {
         <Navbar profile={profile} />
 
         <Routes>
-          <Route path="/" element={<Home profile={profile} skills={skills} technologies={technologies} projects={projects} />} />
+          <Route path="/" element={<Home profile={profile} skills={skills} technologies={technologies} projects={projects} experience={experience} />} />
           <Route path="/projects" element={<AllProjects projects={projects} profile={profile} />} />
         </Routes>
 
