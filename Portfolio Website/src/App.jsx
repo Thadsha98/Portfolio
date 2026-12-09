@@ -14,13 +14,13 @@ import AllProjects from './pages/AllProjects';
 import AnimatedBackground from './components/AnimatedBackground';
 import SimpleCursor from './components/SimpleCursor';
 
-const Home = ({ profile, skills, technologies, projects, experience }) => {
+const Home = ({ profile, skills, technologies, projects, experience, education }) => {
   return (
     <div className="relative z-10">
       <Hero profile={profile} />
       <div className="max-w-7xl mx-auto px-6 space-y-32 pb-32">
         <About profile={profile} skills={skills} technologies={technologies} />
-        <Experience experience={experience} />
+        <Experience experience={experience} education={education} />
         <Projects projects={projects} />
         <Contact profile={profile} />
       </div>
@@ -34,6 +34,7 @@ function App() {
   const [technologies, setTechnologies] = useState([]);
   const [projects, setProjects] = useState([]);
   const [experience, setExperience] = useState([]);
+  const [education, setEducation] = useState([]);
   const [loading, setLoading] = useState(true);
   const location = useLocation();
 
@@ -64,15 +65,17 @@ function App() {
         const pSnap = await getDocs(collection(db, 'projects'));
         setProjects(pSnap.docs.map(d => ({ id: d.id, ...d.data() })));
 
+        // Current entries first, then newest start date first
+        const byDate = (a, b) => {
+          if (!!a.current !== !!b.current) return a.current ? -1 : 1;
+          return (b.startDate || '').localeCompare(a.startDate || '');
+        };
+
         const eSnap = await getDocs(collection(db, 'experience'));
-        setExperience(
-          eSnap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => {
-              if (!!a.current !== !!b.current) return a.current ? -1 : 1;
-              return (b.startDate || '').localeCompare(a.startDate || '');
-            })
-        );
+        setExperience(eSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byDate));
+
+        const edSnap = await getDocs(collection(db, 'education'));
+        setEducation(edSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byDate));
 
       } catch (err) {
         console.error("Fetch error:", err);
@@ -85,12 +88,25 @@ function App() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#0f172a]">
+      <div className="flex flex-col items-center justify-center gap-6 min-h-screen bg-[#0f172a]">
         <motion.div
           animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
           transition={{ duration: 2, repeat: Infinity }}
           className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full"
         />
+        <div className="flex items-end text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-slate-400">
+          <span>Booting Portfolio</span>
+          {[0, 1, 2].map(i => (
+            <motion.span
+              key={i}
+              animate={{ opacity: [0, 1, 0] }}
+              transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
+              className="text-primary"
+            >
+              .
+            </motion.span>
+          ))}
+        </div>
       </div>
     );
   }
@@ -109,13 +125,13 @@ function App() {
         <Navbar profile={profile} />
 
         <Routes>
-          <Route path="/" element={<Home profile={profile} skills={skills} technologies={technologies} projects={projects} experience={experience} />} />
+          <Route path="/" element={<Home profile={profile} skills={skills} technologies={technologies} projects={projects} experience={experience} education={education} />} />
           <Route path="/projects" element={<AllProjects projects={projects} profile={profile} />} />
         </Routes>
 
         <footer className="py-12 md:py-16 text-center mt-0">
           <p className="text-muted text-sm tracking-widest uppercase font-bold">
-            &copy; {new Date().getFullYear()} {profile?.firstName} {profile?.lastName}. Crafted with Engineering Precision.
+            &copy; {new Date().getFullYear()} {profile?.firstName} {profile?.lastName}. {profile?.footerText || 'Crafted with Engineering Precision.'}
           </p>
         </footer>
       </div>

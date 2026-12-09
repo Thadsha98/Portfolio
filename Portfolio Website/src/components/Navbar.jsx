@@ -88,7 +88,7 @@ const Navbar = ({ profile }) => {
                             onClick={(e) => handleNavClick(e, '/#contact')}
                             className="group relative px-6 py-2.5 bg-white text-black text-[11px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-primary hover:text-white transition-all duration-300 shadow-lg hover:shadow-primary/20 hover:shadow-2xl hover:scale-105 active:scale-95 overflow-hidden"
                         >
-                            <span className="relative z-10">{'Hire Me'}</span>
+                            <span className="relative z-10">{profile?.hireMeText || 'Hire Me'}</span>
                             <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         </Link>
                     </div>
@@ -131,7 +131,7 @@ const Navbar = ({ profile }) => {
                                 onClick={(e) => handleNavClick(e, '/#contact')}
                                 className="group relative w-full py-4 bg-primary text-white text-center font-bold rounded-2xl overflow-hidden hover:bg-primary/90 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-primary/30"
                             >
-                                <span className="relative z-10">{'Hire Me'}</span>
+                                <span className="relative z-10">{profile?.hireMeText || 'Hire Me'}</span>
                                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                             </Link>
                         </div>

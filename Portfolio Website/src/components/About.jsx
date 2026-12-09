@@ -46,7 +46,7 @@ const About = ({ profile, skills, technologies }) => {
                             className="group absolute -bottom-6 md:-bottom-10 -right-6 md:-right-10 p-6 md:p-8 glass-heavy rounded-full border-0 animate-float hidden md:block cursor-pointer transition-all duration-300 overflow-hidden"
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-                            <span className="relative z-10 text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-primary group-hover:drop-shadow-[0_0_10px_rgba(99,102,241,0.8)] transition-all duration-300">System Designer</span>
+                            <span className="relative z-10 text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-primary group-hover:drop-shadow-[0_0_10px_rgba(99,102,241,0.8)] transition-all duration-300">{profile?.aboutTag || 'System Designer'}</span>
                         </motion.div>
                     </motion.div>
 
@@ -77,7 +77,7 @@ const About = ({ profile, skills, technologies }) => {
                                 {profile?.about || `I am ${profile?.firstName || 'Thadsha'} ${profile?.lastName || ''}, a Software Engineer dedicated to crafting the digital infrastructure of tomorrow. My expertise lies in the intersection of robust backend architecture and seamless frontend performance.`}
                             </p>
                             <p className="pl-6 md:pl-8 py-2 italic text-sm md:text-base text-slate-500">
-                                "Technology is most powerful when it's invisible, empowering users through silent, scalable precision."
+                                "{profile?.aboutQuote || "Technology is most powerful when it's invisible, empowering users through silent, scalable precision."}"
                             </p>
                         </div>
                     </motion.div>
