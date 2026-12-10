@@ -160,7 +160,7 @@ const Hero = ({ profile }) => {
                         className="flex flex-col sm:flex-row flex-wrap gap-4 md:gap-6 lg:gap-8 pt-4"
                     >
                         <a href="#projects" className="group relative px-8 md:px-10 lg:px-12 py-4 md:py-5 lg:py-6 bg-white text-black font-black uppercase tracking-widest text-[9px] md:text-[10px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 text-center hover:shadow-primary/30">
-                            <span className="relative z-10 transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(0,0,0,0.3)]">Inspect Projects</span>
+                            <span className="relative z-10 transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(0,0,0,0.3)]">View My Work</span>
                             <div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
                             <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         </a>

@@ -1,10 +1,11 @@
 import React from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import BootScreen from './BootScreen'
 
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
-  if (loading) return <div className="p-8">Loading...</div>
+  if (loading) return <BootScreen />
   if (!user) return <Navigate to="/login" replace />
   return children
 }
