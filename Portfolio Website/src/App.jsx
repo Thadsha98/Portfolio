@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
-import { db } from './services/firebase';
-import { applyPalette, cachePalette } from './utils/theme';
+import { readCachedData, fetchPortfolioData } from './utils/dataCache';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -27,14 +25,14 @@ const Home = ({ profile, skills, technologies, projects, experience, education }
   );
 };
 
+const EMPTY_DATA = { profile: null, skills: [], technologies: [], projects: [], experience: [], education: [] };
+
 function App() {
-  const [profile, setProfile] = useState(null);
-  const [skills, setSkills] = useState([]);
-  const [technologies, setTechnologies] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [experience, setExperience] = useState([]);
-  const [education, setEducation] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Show cached content immediately; only the very first visit waits on the loader
+  const [cached] = useState(readCachedData);
+  const [data, setData] = useState(() => cached || EMPTY_DATA);
+  const [loading, setLoading] = useState(!cached);
+  const { profile, skills, technologies, projects, experience, education } = data;
   const location = useLocation();
 
   const { scrollYProgress } = useScroll();
@@ -45,56 +43,12 @@ function App() {
   });
 
   useEffect(() => {
-    async function fetchData() {
-      try {
-        // Apply the current theme before the page is revealed (covers first visits with no cached theme)
-        try {
-          const themeSnap = await getDoc(doc(db, 'themes', 'current'));
-          const palette = themeSnap.exists() ? themeSnap.data().palette : null;
-          if (palette) {
-            applyPalette(palette);
-            cachePalette(palette);
-          }
-        } catch (err) {
-          console.error('Theme fetch error:', err);
-        }
-
-        const profileSnap = await getDoc(doc(db, 'profile', 'main'));
-        if (profileSnap.exists()) {
-          setProfile(profileSnap.data());
-        } else {
-          const pCol = await getDocs(collection(db, 'profile'));
-          if (!pCol.empty) setProfile(pCol.docs[0].data());
-        }
-
-        const sSnap = await getDocs(collection(db, 'skills'));
-        setSkills(sSnap.docs.map(d => ({ id: d.id, ...d.data() })));
-
-        const tSnap = await getDocs(collection(db, 'technologies'));
-        setTechnologies(tSnap.docs.map(d => ({ id: d.id, ...d.data() })));
-
-        const pSnap = await getDocs(collection(db, 'projects'));
-        setProjects(pSnap.docs.map(d => ({ id: d.id, ...d.data() })));
-
-        // Current entries first, then newest start date first
-        const byDate = (a, b) => {
-          if (!!a.current !== !!b.current) return a.current ? -1 : 1;
-          return (b.startDate || '').localeCompare(a.startDate || '');
-        };
-
-        const eSnap = await getDocs(collection(db, 'experience'));
-        setExperience(eSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byDate));
-
-        const edSnap = await getDocs(collection(db, 'education'));
-        setEducation(edSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byDate));
-
-      } catch (err) {
-        console.error("Fetch error:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchData();
+    let cancelled = false;
+    fetchPortfolioData()
+      .then((fresh) => { if (!cancelled) setData(fresh); })
+      .catch((err) => console.error("Fetch error:", err))
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
   if (loading) {
