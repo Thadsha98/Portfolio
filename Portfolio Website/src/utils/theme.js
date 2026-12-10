@@ -9,6 +9,8 @@ export function applyPalette(palette) {
     root.style.setProperty('--primary', palette.primary);
     root.style.setProperty('--secondary', palette.secondary || palette.primary);
     root.style.setProperty('--accent', palette.accent || palette.primary);
+    // Reveals the boot spinner (index.html) now that the real theme color is set
+    root.classList.add('theme-known');
 }
 
 export function cachePalette(palette) {

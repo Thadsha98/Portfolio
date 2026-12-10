@@ -7,22 +7,61 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thadsha Portfolio</title>
+  <!-- site-theme -->
   <script>
-    // Paint the last-used theme colors before the app loads (see src/utils/theme.js)
+    // Paint the theme colors before the app loads (see src/utils/theme.js and vite.config.js).
+    // Sources: window.__SITE_THEME__ (injected into this HTML from Firestore) and the copy
+    // saved in this browser. "theme-known" lets the boot spinner show in the real color.
     try {
-      var p = JSON.parse(localStorage.getItem('portfolio-theme'));
+      var injected = window.__SITE_THEME__;
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('portfolio-theme')); } catch (e) {}
+      var p = injected && injected.live ? injected : (saved && saved.primary ? saved : injected);
       if (p && p.primary) {
         var s = document.documentElement.style;
         s.setProperty('--primary', p.primary);
         s.setProperty('--secondary', p.secondary || p.primary);
         s.setProperty('--accent', p.accent || p.primary);
+        document.documentElement.classList.add('theme-known');
       }
     } catch (e) {}
   </script>
+  <style>
+    /* Boot screen: painted straight from the HTML, before any JavaScript runs.
+       The React loader in src/App.jsx renders the same markup, so the hand-off is invisible.
+       Spinner and dots stay hidden until the real theme color is known (html.theme-known),
+       so the default color never shows. */
+    html, body { margin: 0; background: #05070d; }
+    .boot {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px; background: #05070d;
+    }
+    .boot-spinner {
+      width: 48px; height: 48px; box-sizing: border-box; border-radius: 9999px;
+      border: 4px solid var(--primary); border-top-color: transparent;
+      animation: boot-spin 1s linear infinite;
+    }
+    .boot-text {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #94a3b8;
+    }
+    .boot-text span { color: var(--primary); animation: boot-blink 1.2s infinite; }
+    .boot-text span:nth-child(2) { animation-delay: 0.2s; }
+    .boot-text span:nth-child(3) { animation-delay: 0.4s; }
+    html:not(.theme-known) .boot-spinner { visibility: hidden; }
+    html:not(.theme-known) .boot-text span { color: #94a3b8; }
+    @keyframes boot-spin { to { transform: rotate(360deg); } }
+    @keyframes boot-blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+  </style>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div class="boot" role="status" aria-label="Loading">
+      <div class="boot-spinner"></div>
+      <div class="boot-text">Booting Portfolio<span>.</span><span>.</span><span>.</span></div>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

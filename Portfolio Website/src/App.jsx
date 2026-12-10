@@ -52,26 +52,12 @@ function App() {
   }, []);
 
   if (loading) {
+    // Same markup as the boot screen in index.html, so the hand-off is seamless.
+    // The spinner stays hidden until the theme color is known (html.theme-known).
     return (
-      <div className="flex flex-col items-center justify-center gap-6 min-h-screen bg-background">
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full"
-        />
-        <div className="flex items-end font-mono text-[11px] md:text-xs font-medium uppercase tracking-[0.3em] text-slate-400">
-          <span>Booting Portfolio</span>
-          {[0, 1, 2].map(i => (
-            <motion.span
-              key={i}
-              animate={{ opacity: [0, 1, 0] }}
-              transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
-              className="text-primary"
-            >
-              .
-            </motion.span>
-          ))}
-        </div>
+      <div className="boot" role="status" aria-label="Loading">
+        <div className="boot-spinner" />
+        <div className="boot-text">Booting Portfolio<span>.</span><span>.</span><span>.</span></div>
       </div>
     );
   }
