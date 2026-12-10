@@ -44,6 +44,9 @@ const ALIASES = {
     flutter: 'flutter',
     springboot: 'springboot',
     spring: 'spring',
+    jupyternotebook: 'jupyter',
+    jupyterlab: 'jupyter',
+    jupyternotebooks: 'jupyter',
 };
 
 // Logos Simple Icons removed for trademark reasons: load them from Devicon instead.
@@ -51,6 +54,7 @@ const DEVICON = {
     java: 'java/java-original',
     csharp: 'csharp/csharp-original',
     visualstudiocode: 'vscode/vscode-original',
+    playwright: 'playwright/playwright-original',
 };
 
 // Brands whose logo is black or near-black: render them in white so they show on the dark background.
@@ -58,6 +62,7 @@ const DARK_BRANDS = new Set([
     'github', 'nextdotjs', 'express', 'vercel', 'threedotjs', 'socketdotio', 'apple',
     'rust', 'notion', 'x', 'json', 'githubactions', 'markdown', 'unity', 'ios', 'macos',
     'symfony', 'shadcnui', 'prisma', 'flask', 'ollama', 'openai', 'medium', 'wordpress',
+    'jetbrains', 'mysql', 'sqlite',
 ]);
 
 const toSlug = (name = '') => {
@@ -65,6 +70,7 @@ const toSlug = (name = '') => {
     if (ALIASES[raw]) return ALIASES[raw];
     const compact = raw.replace(/\s+/g, '');
     if (ALIASES[compact]) return ALIASES[compact];
+    if (compact.startsWith('jupyter')) return 'jupyter';
     return compact
         .replace(/\+/g, 'plus')
         .replace(/#/g, 'sharp')

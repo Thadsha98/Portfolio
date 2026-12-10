@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
 import { db } from './services/firebase';
-import { ThemeProvider } from './context/ThemeContext';
+import { applyPalette, cachePalette } from './utils/theme';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,18 +13,17 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import AllProjects from './pages/AllProjects';
 import AnimatedBackground from './components/AnimatedBackground';
 import SimpleCursor from './components/SimpleCursor';
+import Footer from './components/Footer';
 
 const Home = ({ profile, skills, technologies, projects, experience, education }) => {
   return (
-    <div className="relative z-10">
-      <Hero profile={profile} />
-      <div className="max-w-7xl mx-auto px-6 space-y-32 pb-32">
-        <About profile={profile} skills={skills} technologies={technologies} />
-        <Experience experience={experience} education={education} />
-        <Projects projects={projects} />
-        <Contact profile={profile} />
-      </div>
-    </div>
+    <main className="relative z-10">
+      <Hero profile={profile} technologies={technologies} />
+      <About profile={profile} skills={skills} technologies={technologies} experience={experience} projects={projects} />
+      <Experience experience={experience} education={education} />
+      <Projects projects={projects} />
+      <Contact profile={profile} />
+    </main>
   );
 };
 
@@ -48,6 +47,18 @@ function App() {
   useEffect(() => {
     async function fetchData() {
       try {
+        // Apply the current theme before the page is revealed (covers first visits with no cached theme)
+        try {
+          const themeSnap = await getDoc(doc(db, 'themes', 'current'));
+          const palette = themeSnap.exists() ? themeSnap.data().palette : null;
+          if (palette) {
+            applyPalette(palette);
+            cachePalette(palette);
+          }
+        } catch (err) {
+          console.error('Theme fetch error:', err);
+        }
+
         const profileSnap = await getDoc(doc(db, 'profile', 'main'));
         if (profileSnap.exists()) {
           setProfile(profileSnap.data());
@@ -88,13 +99,13 @@ function App() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 min-h-screen bg-[#0f172a]">
+      <div className="flex flex-col items-center justify-center gap-6 min-h-screen bg-background">
         <motion.div
           animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
           transition={{ duration: 2, repeat: Infinity }}
           className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full"
         />
-        <div className="flex items-end text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-slate-400">
+        <div className="flex items-end font-mono text-[11px] md:text-xs font-medium uppercase tracking-[0.3em] text-slate-400">
           <span>Booting Portfolio</span>
           {[0, 1, 2].map(i => (
             <motion.span
@@ -112,14 +123,13 @@ function App() {
   }
 
   return (
-    <ThemeProvider>
+    <>
       <SimpleCursor />
       <div className="relative min-h-screen selection:bg-primary selection:text-white">
-        {/* Enhanced Animated Background */}
         <AnimatedBackground />
 
         {location.pathname === '/' && (
-          <motion.div className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary origin-left z-[60]" style={{ scaleX }} />
+          <motion.div className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-secondary origin-left z-[60]" style={{ scaleX }} />
         )}
 
         <Navbar profile={profile} />
@@ -129,13 +139,9 @@ function App() {
           <Route path="/projects" element={<AllProjects projects={projects} profile={profile} />} />
         </Routes>
 
-        <footer className="py-12 md:py-16 text-center mt-0">
-          <p className="text-muted text-sm tracking-widest uppercase font-bold">
-            &copy; {new Date().getFullYear()} {profile?.firstName} {profile?.lastName}. {profile?.footerText || 'Crafted with Engineering Precision.'}
-          </p>
-        </footer>
+        <Footer profile={profile} />
       </div>
-    </ThemeProvider>
+    </>
   );
 }
 

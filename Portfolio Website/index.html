@@ -7,6 +7,18 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thadsha Portfolio</title>
+  <script>
+    // Paint the last-used theme colors before the app loads (see src/utils/theme.js)
+    try {
+      var p = JSON.parse(localStorage.getItem('portfolio-theme'));
+      if (p && p.primary) {
+        var s = document.documentElement.style;
+        s.setProperty('--primary', p.primary);
+        s.setProperty('--secondary', p.secondary || p.primary);
+        s.setProperty('--accent', p.accent || p.primary);
+      }
+    } catch (e) {}
+  </script>
 </head>
 
 <body>

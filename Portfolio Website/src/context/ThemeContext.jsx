@@ -1,32 +1,22 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from '../services/firebase';
+import { applyPalette, cachePalette, readCachedPalette } from '../utils/theme';
 
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-    const [theme, setTheme] = useState(null);
+    // Start from the cached palette so the first render already has the right colors
+    const [theme, setTheme] = useState(readCachedPalette);
 
     useEffect(() => {
         const unsub = onSnapshot(doc(db, 'themes', 'current'), (snap) => {
-            if (snap.exists()) {
-                const data = snap.data();
-                const palette = data.palette;
-                setTheme(palette);
-
-                if (palette) {
-                    const root = document.documentElement;
-
-                    // Apply ONLY accent colors from Firebase
-                    // Background and text remain fixed for consistent dark theme
-                    root.style.setProperty('--primary', palette.primary);
-                    root.style.setProperty('--secondary', palette.secondary || palette.primary);
-                    root.style.setProperty('--accent', palette.accent || palette.primary);
-
-                }
-            }
+            const palette = snap.exists() ? snap.data().palette : null;
+            if (!palette) return;
+            setTheme(palette);
+            applyPalette(palette);
+            cachePalette(palette);
         });
-
         return () => unsub();
     }, []);
 
