@@ -213,11 +213,6 @@ export default function DashboardOverview() {
             <QuickAction to="/dashboard/education" label="Education" icon="cap" />
             <QuickAction to="/dashboard/theme" label="Theme" icon="palette" />
           </div>
-
-          <div className="mt-5 rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 to-cyan-500/5 p-4">
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-300">Pro tip</div>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">Match your portfolio to your personal brand from the Theme tab.</p>
-          </div>
         </section>
       </div>
     </div>

@@ -69,10 +69,7 @@ export default function NavBar() {
         <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 shadow-lg shadow-fuchsia-500/30">
           <span className="text-sm font-black tracking-tight text-white">TA</span>
         </div>
-        <div>
-          <div className="text-[15px] font-semibold tracking-tight text-white">Thadsha Admin</div>
-          <div className="text-[11px] font-medium text-zinc-500">Content Studio</div>
-        </div>
+        <div className="text-[15px] font-semibold tracking-tight text-white">Thadsha Admin</div>
       </div>
 
       <div className="px-5 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">Menu</div>
