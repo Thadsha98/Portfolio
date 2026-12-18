@@ -110,29 +110,29 @@ export default function ProjectsManager() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto min-h-screen">
+    <div className="admin-page">
       <NavBar />
 
-      <div className="mt-8">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold text-white tracking-tight">Projects Manager</h1>
-          <div className="text-sm text-slate-400">Manage your portfolio showcase</div>
+      <div>
+        <div className="page-header">
+          <h1 className="page-title">Projects Manager</h1>
+          <div className="text-sm text-zinc-400">Manage your portfolio showcase</div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Form Section */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl sticky top-32">
+            <div className="panel lg:sticky lg:top-8">
               <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                <span className="w-1 h-6 bg-indigo-500 rounded-full"></span>
+                <span className="w-1 h-6 bg-violet-500 rounded-full"></span>
                 {editingId ? 'Edit Project' : 'Create Project'}
               </h3>
 
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Project Name</label>
+                  <label className="field-label mb-2 block">Project Name</label>
                   <input
-                    className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                    className="field"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="e.g. E-Commerce Platform"
@@ -140,9 +140,9 @@ export default function ProjectsManager() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Description</label>
+                  <label className="field-label mb-2 block">Description</label>
                   <textarea
-                    className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-32"
+                    className="field resize-none h-32"
                     value={description}
                     onChange={e => setDescription(e.target.value)}
                     placeholder="Brief description of the project..."
@@ -150,15 +150,15 @@ export default function ProjectsManager() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Project URL</label>
+                  <label className="field-label mb-2 block">Project URL</label>
                   <div className="relative">
-                    <span className="absolute left-4 top-3.5 text-slate-500">
+                    <span className="absolute left-4 top-3.5 text-zinc-500">
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                       </svg>
                     </span>
                     <input
-                      className="w-full pl-12 bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                      className="field pl-12"
                       value={url}
                       onChange={e => setUrl(e.target.value)}
                       placeholder="https://"
@@ -167,14 +167,14 @@ export default function ProjectsManager() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block">Project Image</label>
-                  <div className="flex items-start gap-4 p-4 bg-slate-800/30 rounded-xl border border-dashed border-slate-600/50 hover:bg-slate-800/50 transition-colors">
+                  <label className="field-label mb-2 block">Project Image</label>
+                  <div className="flex items-start gap-4 p-4 bg-zinc-800/30 rounded-xl border border-dashed border-zinc-600/50 hover:bg-zinc-800/50 transition-colors">
                     <div className="relative group">
-                      <div className="w-24 h-24 bg-slate-700/50 rounded-lg overflow-hidden flex items-center justify-center border border-white/5 shadow-inner">
+                      <div className="w-24 h-24 bg-zinc-700/50 rounded-lg overflow-hidden flex items-center justify-center border border-white/5 shadow-inner">
                         {photoPreview ? (
                           <img src={photoPreview} alt="preview" className="object-cover w-full h-full" />
                         ) : (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                         )}
@@ -198,18 +198,18 @@ export default function ProjectsManager() {
                           setPhotoFile(f)
                           setPhotoPreview(URL.createObjectURL(f))
                         }}
-                        className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-indigo-500/10 file:text-indigo-400 hover:file:bg-indigo-500/20 text-slate-400 w-full"
+                        className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-violet-500/10 file:text-violet-400 hover:file:bg-violet-500/20 text-zinc-400 w-full"
                       />
-                      <p className="text-xs text-slate-500 mt-2">Recommended size: 1200x630px. Max 5MB.</p>
+                      <p className="text-xs text-zinc-500 mt-2">Recommended size: 1200x630px. Max 5MB.</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex gap-3 pt-4">
-                  <button onClick={save} className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98]">
+                  <button onClick={save} className="flex-1 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-violet-500/20 transition-all active:scale-[0.98]">
                     {editingId ? 'Update Project' : 'Create Project'}
                   </button>
-                  <button onClick={clearForm} className="px-6 py-3 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition-all font-medium">
+                  <button onClick={clearForm} className="px-5 sm:px-6 py-3 rounded-xl border border-white/10 text-zinc-300 hover:bg-white/5 hover:text-white transition-all font-medium">
                     Cancel
                   </button>
                 </div>
@@ -221,24 +221,24 @@ export default function ProjectsManager() {
           <div className="lg:col-span-7">
             <div className="space-y-4">
               {projects.length === 0 ? (
-                <div className="text-center py-20 bg-slate-800/20 rounded-2xl border border-dashed border-slate-700/50">
-                  <div className="inline-block p-4 rounded-full bg-slate-800/50 mb-4 text-slate-500">
+                <div className="empty-state">
+                  <div className="inline-block p-4 rounded-full bg-zinc-800/50 mb-4 text-zinc-500">
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
                   </div>
-                  <h3 className="text-lg font-medium text-slate-300">No projects yet</h3>
-                  <p className="text-slate-500 text-sm mt-1">Fill out the form to add your first project.</p>
+                  <h3 className="text-lg font-medium text-zinc-300">No projects yet</h3>
+                  <p className="text-zinc-500 text-sm mt-1">Fill out the form to add your first project.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4">
                   {projects.map(p => (
-                    <div key={p.id} className="group bg-slate-900/50 backdrop-blur-md border border-white/5 p-4 rounded-xl shadow-lg hover:shadow-indigo-500/5 hover:border-indigo-500/30 transition-all flex gap-4 animate-slide-up">
-                      <div className="w-24 h-24 sm:w-32 sm:h-32 bg-slate-800 rounded-lg overflow-hidden flex-shrink-0 border border-white/5">
+                    <div key={p.id} className="group bg-zinc-900/50 backdrop-blur-md border border-white/5 p-4 rounded-xl shadow-lg hover:shadow-violet-500/5 hover:border-violet-500/30 transition-all flex gap-4 animate-slide-up">
+                      <div className="w-24 h-24 sm:w-32 sm:h-32 bg-zinc-800 rounded-lg overflow-hidden flex-shrink-0 border border-white/5">
                         {p.imageURL ? (
                           <img src={p.imageURL} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={p.name} />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-slate-800 text-slate-600 text-xs">
+                          <div className="w-full h-full flex items-center justify-center bg-zinc-800 text-zinc-600 text-xs">
                             No image
                           </div>
                         )}
@@ -246,11 +246,11 @@ export default function ProjectsManager() {
                       <div className="flex-1 min-w-0 py-1 flex flex-col">
                         <div className="flex items-start justify-between gap-4">
                           <div className="min-w-0 flex-1">
-                            <h4 className="font-bold text-lg text-slate-200 group-hover:text-indigo-400 transition-colors truncate">{p.name}</h4>
-                            <p className="text-sm text-slate-400 line-clamp-2 mt-1">{p.description}</p>
+                            <h4 className="font-bold text-lg text-zinc-200 group-hover:text-violet-400 transition-colors truncate">{p.name}</h4>
+                            <p className="text-sm text-zinc-400 line-clamp-2 mt-1">{p.description}</p>
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
-                            <button onClick={() => populateForEdit(p)} className="p-2 text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors" title="Edit">
+                            <button onClick={() => populateForEdit(p)} className="p-2 text-violet-400 hover:bg-violet-500/10 rounded-lg transition-colors" title="Edit">
                               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                               </svg>
@@ -265,7 +265,7 @@ export default function ProjectsManager() {
 
                         <div className="mt-auto pt-3">
                           {p.url && (
-                            <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center text-xs font-medium text-slate-500 hover:text-indigo-400 transition-colors">
+                            <a href={p.url} target="_blank" rel="noreferrer" className="inline-flex items-center text-xs font-medium text-zinc-500 hover:text-violet-400 transition-colors">
                               <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                               </svg>

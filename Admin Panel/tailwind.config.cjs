@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Outfit"', 'sans-serif'],
+        sans: ['"Geist"', '"Outfit"', 'system-ui', 'sans-serif'],
       },
       colors: {
         dark: {

@@ -1,22 +1,19 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Send, Mail, MapPin, Linkedin, Github } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Send, Mail, MapPin, Linkedin, Github, Phone, ArrowUpRight } from 'lucide-react';
+import { getGithub, getLinkedin, getMobile, telHref } from '../utils/contact';
 import confetti from 'canvas-confetti';
 import emailjs from '@emailjs/browser';
 import { toast, Toaster } from 'react-hot-toast';
 import { useTheme } from '../context/ThemeContext';
+import SectionHeading from './SectionHeading';
 
 const Contact = ({ profile }) => {
     const theme = useTheme();
-    const sectionRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"]
-    });
-
-    const glowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.2, 0.8]);
     const [sending, setSending] = useState(false);
     const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+
+    const update = (field) => (e) => setFormState({ ...formState, [field]: e.target.value });
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -26,175 +23,141 @@ const Contact = ({ profile }) => {
         const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
         if (!serviceId || !templateId || !publicKey) {
-            toast.error("Email service not configured.");
-            console.error("Missing EmailJS environment variables.");
+            toast.error('Email service not configured.');
+            console.error('Missing EmailJS environment variables.');
             return;
         }
 
         setSending(true);
-
         try {
-            const templateParams = {
+            await emailjs.send(serviceId, templateId, {
                 from_name: formState.name,
                 from_email: formState.email,
                 message: formState.message,
                 to_name: `${profile?.firstName || 'Thadsha'} ${profile?.lastName || ''}`,
-            };
-
-            await emailjs.send(serviceId, templateId, templateParams, publicKey);
+            }, publicKey);
 
             confetti({
                 particleCount: 150,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: [
-                    theme?.primary || '#6366f1',
-                    theme?.secondary || '#a855f7',
-                    theme?.accent || '#f43f5e'
-                ]
+                colors: [theme?.primary || '#22d3ee', theme?.secondary || '#818cf8', theme?.accent || '#34d399'],
             });
-
-            toast.success("Message sent successfully!");
+            toast.success('Message sent successfully!');
             setFormState({ name: '', email: '', message: '' });
         } catch (error) {
-            console.error("FAILED to send message:", error);
-            toast.error("Failed to send message. Please try again.");
+            console.error('FAILED to send message:', error);
+            toast.error('Failed to send message. Please try again.');
         } finally {
             setSending(false);
         }
     };
 
+    const channels = [
+        profile?.email && {
+            icon: Mail,
+            label: 'Email',
+            value: profile.email,
+            href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`,
+        },
+        {
+            icon: Phone,
+            label: 'Mobile',
+            value: getMobile(profile),
+            href: telHref(getMobile(profile)),
+            internal: true,
+        },
+        {
+            icon: Linkedin,
+            label: 'LinkedIn',
+            value: 'Connect on LinkedIn',
+            href: getLinkedin(profile),
+        },
+        {
+            icon: Github,
+            label: 'GitHub',
+            value: getGithub(profile).replace(/^https?:\/\/(www\.)?/, ''),
+            href: getGithub(profile),
+        },
+        profile?.address && {
+            icon: MapPin,
+            label: 'Location',
+            value: profile.address,
+            href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.address)}`,
+        },
+    ].filter(Boolean);
+
     return (
-        <section ref={sectionRef} id="contact" className="pt-0 pb-0 relative overflow-hidden">
-            <Toaster position="bottom-right" reverseOrder={false} />
-            {/* Theme Background Glow */}
-            <motion.div
-                style={{ scale: glowScale, backgroundColor: theme?.secondary || '#a855f7' }}
-                className="absolute top-1/2 right-1/4 w-[650px] h-[650px] rounded-full blur-[150px] opacity-10 -z-10 transition-all duration-1000"
-            />
+        <section id="contact" className="section">
+            <Toaster position="bottom-right" toastOptions={{ style: { background: '#0b0f19', color: '#fff', border: '1px solid rgba(255,255,255,0.08)' } }} />
+            <div className="container-site">
+                <SectionHeading
+                    index="04"
+                    label="Contact"
+                    title={<>Let's build something <span className="text-gradient">together</span></>}
+                    subtitle="Have a project, a role, or just want to say hi? My inbox is always open — I'll get back to you as soon as I can."
+                />
 
-            <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center py-12 md:py-16">
-
-                {/* Info Side */}
-                <div className="space-y-12">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <motion.div 
-                            whileHover={{ scale: 1.05 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                            className="group relative inline-block px-4 py-1.5 glass rounded-full mb-8 border-0 cursor-pointer transition-all duration-300 overflow-hidden"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-                            <span className="relative z-10 text-[10px] font-black uppercase tracking-[0.4em] text-primary group-hover:drop-shadow-[0_0_10px_rgba(99,102,241,0.8)] transition-all duration-300">Get In Touch</span>
-                        </motion.div>
-                        <h2 className="text-6xl md:text-8xl font-black text-white font-outfit tracking-tighter leading-none mb-10">
-                            Let's <br /> <span className="text-gradient">Connect</span>
-                        </h2>
-                        <p className="text-slate-400 text-lg md:text-xl font-medium max-w-md leading-relaxed">
-                            Have a technical challenge or a visionary project? Let's connect and architect something extraordinary.
-                        </p>
-                    </motion.div>
-
-                    <div className="space-y-6">
-                        {[
-                            { 
-                                icon: Mail, 
-                                label: 'Email', 
-                                value: profile?.email || 'hello@thadsha.dev', 
-                                href: profile?.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}` : `mailto:${profile?.email || 'hello@thadsha.dev'}` 
-                            },
-                            { 
-                                icon: MapPin, 
-                                label: 'Location', 
-                                value: profile?.address || 'Global / Remote',
-                                href: profile?.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.address)}` : '#'
-                            },
-                            { 
-                                icon: Linkedin, 
-                                label: 'LinkedIn', 
-                                value: 'LinkedIn', 
-                                href: 'https://www.linkedin.com/in/thadshajini-rajakulasingam/' 
-                            }
-                        ].map((item, i) => (
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    {/* Channels */}
+                    <div className="flex flex-col gap-4 lg:col-span-5">
+                        {channels.map((c, i) => (
                             <motion.a
-                                key={i}
-                                href={item.href}
-                                target={item.href.startsWith('http') ? '_blank' : undefined}
-                                rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-                                whileHover={{ x: 10, scale: 1.02 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                className="group relative flex items-center gap-6 p-6 glass rounded-3xl border-0 transition-all duration-300 overflow-hidden hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
+                                key={c.label}
+                                href={c.href}
+                                target={c.internal ? undefined : '_blank'}
+                                rel={c.internal ? undefined : 'noreferrer'}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.06 }}
+                                className="group card card-hover flex items-center gap-4 p-5"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-                                <div className="relative z-10 w-12 h-12 rounded-2xl glass-heavy flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                                    <item.icon size={20} className="group-hover:scale-110 transition-transform duration-300" />
-                                </div>
-                                <div className="relative z-10">
-                                    <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest group-hover:text-primary transition-colors duration-300">{item.label}</p>
-                                    <p className="text-white font-bold group-hover:text-primary transition-colors duration-300">{item.value}</p>
-                                </div>
+                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-primary/10 text-primary">
+                                    <c.icon size={18} />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                    <span className="block font-mono text-[11px] uppercase tracking-[0.15em] text-slate-500">{c.label}</span>
+                                    <span className="block truncate font-medium text-white">{c.value}</span>
+                                </span>
+                                <ArrowUpRight size={18} className="shrink-0 text-slate-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                             </motion.a>
                         ))}
                     </div>
-                </div>
 
-                {/* Form Side */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    className="p-1 glass-heavy rounded-[48px] border-0 shadow-premium"
-                >
-                    <form onSubmit={handleSubmit} className="p-10 md:p-14 space-y-8">
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] pl-4">Identification</label>
-                            <input
-                                type="text"
-                                required
-                                value={formState.name}
-                                onChange={e => setFormState({ ...formState, name: e.target.value })}
-                                placeholder="YOUR FULL NAME"
-                                className="w-full px-8 py-5 glass rounded-2xl border-0 text-white placeholder:text-white/10 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:scale-[1.02] transition-all duration-300 font-bold tracking-widest text-xs"
-                            />
+                    {/* Form */}
+                    <motion.form
+                        onSubmit={handleSubmit}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="card flex flex-col gap-5 p-6 md:p-8 lg:col-span-7"
+                    >
+                        <div>
+                            <h3 className="font-display text-xl font-semibold text-white">Send me a message</h3>
+                            <p className="mt-1 text-sm text-slate-400">Fill in the form and I'll reply to your email.</p>
                         </div>
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] pl-4">Digital Address</label>
-                            <input
-                                type="email"
-                                required
-                                value={formState.email}
-                                onChange={e => setFormState({ ...formState, email: e.target.value })}
-                                placeholder="YOUR EMAIL ADDRESS"
-                                className="w-full px-8 py-5 glass rounded-2xl border-0 text-white placeholder:text-white/10 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:scale-[1.02] transition-all duration-300 font-bold tracking-widest text-xs"
-                            />
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <label className="block space-y-2">
+                                <span className="text-sm font-medium text-slate-300">Name</span>
+                                <input type="text" required value={formState.name} onChange={update('name')} placeholder="Your name" className="input" />
+                            </label>
+                            <label className="block space-y-2">
+                                <span className="text-sm font-medium text-slate-300">Email</span>
+                                <input type="email" required value={formState.email} onChange={update('email')} placeholder="you@example.com" className="input" />
+                            </label>
                         </div>
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] pl-4">Communication</label>
-                            <textarea
-                                rows="5"
-                                required
-                                value={formState.message}
-                                onChange={e => setFormState({ ...formState, message: e.target.value })}
-                                placeholder="DESCRIBE THE ARCHITECTURE OR CHALLENGE..."
-                                className="w-full px-8 py-5 glass rounded-2xl border-white/5 text-white placeholder:text-white/10 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:scale-[1.02] transition-all duration-300 font-bold tracking-widest text-xs resize-none hover:border-white/10"
-                            />
-                        </div>
-
-                        <button
-                            disabled={sending}
-                            className="group relative w-full py-6 bg-white text-black font-black uppercase tracking-[0.4em] text-[10px] rounded-2xl hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl hover:shadow-primary/30 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden hover:scale-[1.02] active:scale-95"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-white/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                            <span className="relative z-10 flex items-center justify-center gap-4">
-                                {sending ? 'Transmitting...' : 'Initiate Contact'}
-                                {!sending && <Send size={14} className="group-hover:translate-x-2 group-hover:-translate-y-1 group-hover:rotate-12 transition-all duration-300" />}
-                            </span>
+                        {/* Message box grows to fill the card so the button sits at the bottom */}
+                        <label className="flex flex-1 flex-col gap-2">
+                            <span className="text-sm font-medium text-slate-300">Message</span>
+                            <textarea rows="6" required value={formState.message} onChange={update('message')} placeholder="Tell me about your project or role…" className="input min-h-[160px] flex-1 resize-none" />
+                        </label>
+                        <button type="submit" disabled={sending} className="btn-primary group w-full disabled:cursor-not-allowed disabled:opacity-60">
+                            {sending ? 'Sending…' : 'Send Message'}
+                            {!sending && <Send size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
                         </button>
-                    </form>
-                </motion.div>
+                    </motion.form>
+                </div>
             </div>
         </section>
     );

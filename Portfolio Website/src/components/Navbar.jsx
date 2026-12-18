@@ -3,142 +3,134 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+const navLinks = [
+    { name: 'About', id: 'about' },
+    { name: 'Experience', id: 'experience' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Contact', id: 'contact' },
+];
+
 const Navbar = ({ profile }) => {
     const [scrolled, setScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const [active, setActive] = useState('');
     const location = useLocation();
     const navigate = useNavigate();
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const onScroll = () => setScrolled(window.scrollY > 20);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const navLinks = [
-        { name: 'Home', href: '/' },
-        { name: 'About', href: '/#about' },
-        { name: 'Experience', href: '/#experience' },
-        { name: 'Projects', href: '/#projects' },
-    ];
+    // Highlight the section currently in view
+    useEffect(() => {
+        if (location.pathname !== '/') { setActive(''); return; }
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+            { rootMargin: '-45% 0px -50% 0px' }
+        );
+        navLinks.forEach(({ id }) => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+        return () => observer.disconnect();
+    }, [location.pathname]);
 
-    const handleNavClick = (e, href) => {
+    const goTo = (e, id) => {
+        e.preventDefault();
+        setIsOpen(false);
         if (location.pathname !== '/') {
-            // Not on home page - navigate to home first, then handle hash if needed
-            if (href === '/') {
-                // Just navigate to home, let Link handle it
-                return;
-            } else if (href.startsWith('/#')) {
-                e.preventDefault();
-                navigate('/');
-                // Wait for navigation, then scroll to section
-                setTimeout(() => {
-                    const id = href.replace('/#', '');
-                    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-                setIsOpen(false);
-            }
+            navigate('/');
+            setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 120);
         } else {
-            // On home page
-            if (href === '/') {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                setIsOpen(false);
-            } else if (href.startsWith('/#')) {
-                e.preventDefault();
-                const id = href.replace('/#', '');
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-                setIsOpen(false);
-            }
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
         }
     };
 
+    const goHome = (e) => {
+        setIsOpen(false);
+        if (location.pathname === '/') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    };
+
+    const name = profile?.firstName || 'Thadsha';
+
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'py-4' : 'py-8'}`}>
-            <div className={`max-w-6xl mx-auto px-6 transition-all duration-500 ${scrolled ? 'glass rounded-3xl border-0 shadow-2xl py-3 mx-4 md:mx-auto' : 'bg-transparent'}`}>
-                <div className="flex justify-between items-center">
-                    <Link
-                        to="/"
-                        className="group text-2xl font-black tracking-tighter cursor-pointer font-outfit transition-all duration-300 hover:scale-105"
-                        onClick={(e) => {
-                            if (location.pathname === '/') {
-                                e.preventDefault();
-                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }
-                        }}
-                    >
-                        <span className="text-gradient leading-none transition-all duration-300 group-hover:drop-shadow-[0_0_15px_rgba(99,102,241,0.8)]">{profile?.firstName || 'Thadsha'}</span>
-                    </Link>
+        <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+            <nav
+                className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 sm:px-6 py-3 transition-all duration-300 ${
+                    scrolled ? 'border bg-[#05070d]/75 backdrop-blur-xl shadow-lg shadow-black/30' : 'border border-transparent'
+                }`}
+            >
+                <Link to="/" onClick={goHome} className="font-mono text-sm md:text-base font-semibold text-white">
+                    <span className="text-primary">&lt;</span>
+                    {name}
+                    <span className="text-primary"> /&gt;</span>
+                </Link>
 
-                    {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-10">
-                        {navLinks.map((link, i) => (
-                            <Link
-                                key={link.name}
-                                to={link.href}
-                                onClick={(e) => handleNavClick(e, link.href)}
-                                className="group relative text-[11px] font-black hover:text-primary transition-all duration-300 uppercase tracking-[0.2em] text-slate-400 hover:scale-110 active:scale-95"
-                            >
-                                <span className="relative z-10">{link.name}</span>
-                                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300 ease-out"></span>
-                            </Link>
-                        ))}
-                        <Link
-                            to="/#contact"
-                            onClick={(e) => handleNavClick(e, '/#contact')}
-                            className="group relative px-6 py-2.5 bg-white text-black text-[11px] font-black uppercase tracking-[0.2em] rounded-xl hover:bg-primary hover:text-white transition-all duration-300 shadow-lg hover:shadow-primary/20 hover:shadow-2xl hover:scale-105 active:scale-95 overflow-hidden"
+                {/* Desktop */}
+                <div className="hidden md:flex items-center gap-1">
+                    {navLinks.map((link, i) => (
+                        <a
+                            key={link.id}
+                            href={`/#${link.id}`}
+                            onClick={(e) => goTo(e, link.id)}
+                            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                                active === link.id ? 'text-white bg-white/[0.06]' : 'text-slate-400 hover:text-white'
+                            }`}
                         >
-                            <span className="relative z-10">{profile?.hireMeText || 'Hire Me'}</span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                        </Link>
-                    </div>
-
-                    {/* Mobile Toggle */}
-                    <button className="group md:hidden p-2 text-white rounded-lg hover:bg-white/10 transition-all duration-300 hover:scale-110 active:scale-95" onClick={() => setIsOpen(!isOpen)}>
-                        <motion.div
-                            animate={isOpen ? { rotate: 90 } : { rotate: 0 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            {isOpen ? <X size={28} className="group-hover:text-primary transition-colors duration-300" /> : <Menu size={28} className="group-hover:text-primary transition-colors duration-300" />}
-                        </motion.div>
-                    </button>
+                            <span className="font-mono text-xs text-primary mr-1.5">0{i + 1}.</span>
+                            {link.name}
+                        </a>
+                    ))}
+                    <a href="/#contact" onClick={(e) => goTo(e, 'contact')} className="btn-primary ml-3 !px-5 !py-2.5">
+                        {profile?.hireMeText || 'Hire Me'}
+                    </a>
                 </div>
-            </div>
 
-            {/* Mobile Nav */}
+                {/* Mobile toggle */}
+                <button
+                    className="md:hidden rounded-lg border p-2 text-white"
+                    onClick={() => setIsOpen((o) => !o)}
+                    aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isOpen}
+                >
+                    {isOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+            </nav>
+
+            {/* Mobile menu */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: -20 }}
+                        initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="md:hidden absolute top-full left-4 right-4 mt-2 glass rounded-[32px] border-0 overflow-hidden shadow-2xl"
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.2 }}
+                        className="md:hidden mx-auto mt-2 max-w-6xl rounded-2xl border bg-[#0b0f19]/95 backdrop-blur-xl p-3"
                     >
-                        <div className="flex flex-col p-8 gap-6 items-center">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    to={link.href}
-                                    onClick={(e) => handleNavClick(e, link.href)}
-                                    className="group relative text-2xl font-black hover:text-primary transition-all duration-300 font-outfit text-white/50 hover:text-white hover:scale-105 active:scale-95"
-                                >
-                                    <span className="relative z-10">{link.name}</span>
-                                    <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-primary group-hover:w-full transition-all duration-300 rounded-full"></span>
-                                </Link>
-                            ))}
-                            <Link
-                                to="/#contact"
-                                onClick={(e) => handleNavClick(e, '/#contact')}
-                                className="group relative w-full py-4 bg-primary text-white text-center font-bold rounded-2xl overflow-hidden hover:bg-primary/90 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-primary/30"
+                        {navLinks.map((link, i) => (
+                            <a
+                                key={link.id}
+                                href={`/#${link.id}`}
+                                onClick={(e) => goTo(e, link.id)}
+                                className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium text-slate-300 hover:bg-white/[0.05] hover:text-white"
                             >
-                                <span className="relative z-10">{profile?.hireMeText || 'Hire Me'}</span>
-                                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                            </Link>
-                        </div>
+                                <span className="font-mono text-xs text-primary">0{i + 1}.</span>
+                                {link.name}
+                            </a>
+                        ))}
+                        <a href="/#contact" onClick={(e) => goTo(e, 'contact')} className="btn-primary mt-2 w-full">
+                            {profile?.hireMeText || 'Hire Me'}
+                        </a>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </nav>
+        </header>
     );
 };
 

@@ -4,8 +4,8 @@ import { collection, getDocs, deleteDoc, doc, setDoc } from 'firebase/firestore'
 import { initFirebase, getDbInstance, isFirebaseConfigured } from '../services/firebase'
 import { toast } from 'react-hot-toast'
 
-const inputClass = 'w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600'
-const labelClass = 'text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block'
+const inputClass = 'field'
+const labelClass = 'field-label mb-2 block'
 
 const formatMonth = (value) => {
   if (!value) return ''
@@ -128,21 +128,21 @@ export default function ExperienceManager() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto min-h-screen">
+    <div className="admin-page">
       <NavBar />
 
-      <div className="mt-8">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold text-white tracking-tight">Experience Manager</h1>
-          <div className="text-sm text-slate-400">Manage your work history</div>
+      <div>
+        <div className="page-header">
+          <h1 className="page-title">Experience Manager</h1>
+          <div className="text-sm text-zinc-400">Manage your work history</div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Form Section */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl sticky top-32">
+            <div className="panel lg:sticky lg:top-8">
               <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-                <span className="w-1 h-6 bg-indigo-500 rounded-full"></span>
+                <span className="w-1 h-6 bg-violet-500 rounded-full"></span>
                 {editingId ? 'Edit Experience' : 'Add Experience'}
               </h3>
 
@@ -157,7 +157,7 @@ export default function ExperienceManager() {
                   <input className={inputClass} value={company} onChange={e => setCompany(e.target.value)} placeholder="e.g. Acme Corp" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>Location</label>
                     <input className={inputClass} value={location} onChange={e => setLocation(e.target.value)} placeholder="e.g. Colombo" />
@@ -175,7 +175,7 @@ export default function ExperienceManager() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className={labelClass}>Start Date *</label>
                     <input type="month" className={inputClass} value={startDate} onChange={e => setStartDate(e.target.value)} />
@@ -186,8 +186,8 @@ export default function ExperienceManager() {
                   </div>
                 </div>
 
-                <label className="flex items-center gap-3 text-sm text-slate-300 cursor-pointer select-none">
-                  <input type="checkbox" checked={current} onChange={e => setCurrent(e.target.checked)} className="w-4 h-4 accent-indigo-500" />
+                <label className="flex items-center gap-3 text-sm text-zinc-300 cursor-pointer select-none">
+                  <input type="checkbox" checked={current} onChange={e => setCurrent(e.target.checked)} className="w-4 h-4 accent-violet-500" />
                   I currently work here
                 </label>
 
@@ -202,10 +202,10 @@ export default function ExperienceManager() {
                 </div>
 
                 <div className="flex gap-3 pt-4">
-                  <button onClick={save} disabled={loading} className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-indigo-500/20 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed">
+                  <button onClick={save} disabled={loading} className="flex-1 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold py-3 rounded-xl shadow-lg shadow-violet-500/20 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed">
                     {loading ? 'Saving...' : editingId ? 'Update Experience' : 'Add Experience'}
                   </button>
-                  <button onClick={clearForm} className="px-6 py-3 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition-all font-medium">
+                  <button onClick={clearForm} className="px-5 sm:px-6 py-3 rounded-xl border border-white/10 text-zinc-300 hover:bg-white/5 hover:text-white transition-all font-medium">
                     Cancel
                   </button>
                 </div>
@@ -216,28 +216,28 @@ export default function ExperienceManager() {
           {/* List Section */}
           <div className="lg:col-span-7">
             {items.length === 0 ? (
-              <div className="text-center py-20 bg-slate-800/20 rounded-2xl border border-dashed border-slate-700/50">
-                <h3 className="text-lg font-medium text-slate-300">No experience yet</h3>
-                <p className="text-slate-500 text-sm mt-1">Fill out the form to add your first role.</p>
+              <div className="empty-state">
+                <h3 className="text-lg font-medium text-zinc-300">No experience yet</h3>
+                <p className="text-zinc-500 text-sm mt-1">Fill out the form to add your first role.</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {items.map(item => (
-                  <div key={item.id} className="group bg-slate-900/50 backdrop-blur-md border border-white/5 p-5 rounded-xl shadow-lg hover:border-indigo-500/30 transition-all">
+                  <div key={item.id} className="group bg-zinc-900/50 backdrop-blur-md border border-white/5 p-5 rounded-xl shadow-lg hover:border-violet-500/30 transition-all">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-bold text-lg text-slate-200 group-hover:text-indigo-400 transition-colors">{item.role}</h4>
-                        <div className="text-sm text-indigo-300">
+                        <h4 className="font-bold text-lg text-zinc-200 group-hover:text-violet-400 transition-colors">{item.role}</h4>
+                        <div className="text-sm text-violet-300">
                           {item.company}
-                          {item.employmentType && <span className="text-slate-500"> · {item.employmentType}</span>}
+                          {item.employmentType && <span className="text-zinc-500"> · {item.employmentType}</span>}
                         </div>
-                        <div className="text-xs text-slate-500 mt-1">
+                        <div className="text-xs text-zinc-500 mt-1">
                           {formatMonth(item.startDate)} – {item.current ? 'Present' : formatMonth(item.endDate) || '—'}
                           {item.location && <span> · {item.location}</span>}
                         </div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
-                        <button onClick={() => populateForEdit(item)} className="p-2 text-indigo-400 hover:bg-indigo-500/10 rounded-lg transition-colors" title="Edit">
+                        <button onClick={() => populateForEdit(item)} className="p-2 text-violet-400 hover:bg-violet-500/10 rounded-lg transition-colors" title="Edit">
                           <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                           </svg>
@@ -249,11 +249,11 @@ export default function ExperienceManager() {
                         </button>
                       </div>
                     </div>
-                    {item.description && <p className="text-sm text-slate-400 mt-3 line-clamp-3 whitespace-pre-line">{item.description}</p>}
+                    {item.description && <p className="text-sm text-zinc-400 mt-3 line-clamp-3 whitespace-pre-line">{item.description}</p>}
                     {item.tech?.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-3">
                         {item.tech.map(t => (
-                          <span key={t} className="text-xs px-2 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">{t}</span>
+                          <span key={t} className="text-xs px-2 py-1 rounded-md bg-violet-500/10 text-violet-300 border border-violet-500/20">{t}</span>
                         ))}
                       </div>
                     )}

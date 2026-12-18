@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, MapPin, Award } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 import TechIcon from './TechIcon';
 
 const formatMonth = (value) => {
@@ -10,41 +11,46 @@ const formatMonth = (value) => {
 };
 
 const DateRange = ({ item }) => (
-    <div className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+    <span className="shrink-0 font-mono text-xs text-slate-500">
         {formatMonth(item.startDate)} — {item.current ? <span className="text-primary">Present</span> : formatMonth(item.endDate)}
-    </div>
+    </span>
 );
 
 const Description = ({ text }) =>
     text ? (
-        <div className="mt-4 space-y-1.5 text-slate-400 text-sm md:text-base leading-relaxed">
-            {text.split('\n').filter(l => l.trim()).map((line, i) => <p key={i}>{line}</p>)}
-        </div>
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-400">
+            {text.split('\n').filter((l) => l.trim()).map((line, i) => (
+                <li key={i} className="flex gap-2.5">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/70" />
+                    <span>{line.replace(/^[-•*]\s*/, '')}</span>
+                </li>
+            ))}
+        </ul>
     ) : null;
+
+const Meta = ({ icon: Icon, children }) => (
+    <span className="inline-flex items-center gap-1.5">
+        <Icon size={13} /> {children}
+    </span>
+);
 
 const ExperienceCard = ({ item }) => (
     <>
-        <DateRange item={item} />
-        <h4 className="mt-2 text-lg md:text-xl font-black text-white font-outfit tracking-tight group-hover:text-primary transition-colors duration-300">
-            {item.role}
-        </h4>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-sm">
-            <span className="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <Briefcase size={14} /> {item.company}
-            </span>
-            {item.employmentType && <span className="text-slate-500">· {item.employmentType}</span>}
-            {item.location && (
-                <span className="inline-flex items-center gap-1 text-slate-500">
-                    <MapPin size={13} /> {item.location}
-                </span>
-            )}
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <h4 className="font-display text-lg font-semibold text-white">{item.role}</h4>
+            <DateRange item={item} />
+        </div>
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
+            <span className="font-medium text-primary">{item.company}</span>
+            {item.employmentType && <span>{item.employmentType}</span>}
+            {item.location && <Meta icon={MapPin}>{item.location}</Meta>}
         </div>
         <Description text={item.description} />
         {item.tech?.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-5">
-                {item.tech.map(t => (
-                    <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 glass rounded-full text-[11px] md:text-xs font-semibold text-white/70">
-                        <TechIcon name={t} size={13} />
+            <div className="mt-5 flex flex-wrap gap-2">
+                {item.tech.map((t) => (
+                    <span key={t} className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1 font-mono text-[11px] text-slate-300">
+                        <TechIcon name={t} size={12} />
                         {t}
                     </span>
                 ))}
@@ -55,25 +61,19 @@ const ExperienceCard = ({ item }) => (
 
 const EducationCard = ({ item }) => (
     <>
-        <DateRange item={item} />
-        <h4 className="mt-2 text-lg md:text-xl font-black text-white font-outfit tracking-tight group-hover:text-primary transition-colors duration-300">
-            {item.degree}
-        </h4>
-        {item.field && <div className="text-sm md:text-base text-white/70 font-semibold mt-0.5">{item.field}</div>}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-sm">
-            <span className="inline-flex items-center gap-1.5 text-primary font-semibold">
-                <GraduationCap size={15} /> {item.institution}
-            </span>
-            {item.location && (
-                <span className="inline-flex items-center gap-1 text-slate-500">
-                    <MapPin size={13} /> {item.location}
-                </span>
-            )}
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <h4 className="font-display text-lg font-semibold text-white">{item.degree}</h4>
+            <DateRange item={item} />
+        </div>
+        {item.field && <p className="mt-1 text-sm text-slate-300">{item.field}</p>}
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
+            <span className="font-medium text-primary">{item.institution}</span>
+            {item.location && <Meta icon={MapPin}>{item.location}</Meta>}
         </div>
         {item.grade && (
-            <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 glass rounded-full text-[11px] md:text-xs font-semibold text-white/70">
+            <span className="chip mt-4">
                 <Award size={13} className="text-primary" /> {item.grade}
-            </div>
+            </span>
         )}
         <Description text={item.description} />
     </>
@@ -81,39 +81,30 @@ const EducationCard = ({ item }) => (
 
 const Timeline = ({ title, icon: Icon, items, renderItem }) => (
     <div className="min-w-0">
-        <h3 className="flex items-center gap-3 mb-8 text-xl md:text-2xl font-black text-white font-outfit tracking-tight">
-            <span className="w-10 h-10 glass rounded-2xl flex items-center justify-center text-primary">
+        <h3 className="mb-6 flex items-center gap-3 font-display text-xl font-semibold text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border bg-primary/10 text-primary">
                 <Icon size={18} />
             </span>
             {title}
         </h3>
 
-        <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-primary/20 to-transparent" />
-
-            <div className="space-y-6 md:space-y-8">
-                {items.map((item, idx) => (
-                    <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-50px' }}
-                        transition={{ delay: Math.min(idx * 0.1, 0.4) }}
-                        className="relative pl-10"
-                    >
-                        {/* Timeline dot */}
-                        <div className="absolute left-3 top-7 -translate-x-1/2 w-3 h-3 rounded-full bg-primary shadow-[0_0_15px_currentColor] text-primary">
-                            {item.current && <span className="absolute inset-0 rounded-full bg-primary animate-ping" />}
-                        </div>
-
-                        <div className="group glass rounded-3xl p-6 md:p-7 border-0 transition-all duration-300 hover:bg-white/[0.06]">
-                            {renderItem(item)}
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-        </div>
+        <ol className="relative space-y-5 border-l border-white/10 ml-5">
+            {items.map((item, idx) => (
+                <motion.li
+                    key={item.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.3) }}
+                    className="relative pl-8"
+                >
+                    <span className="absolute -left-[7px] top-7 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-primary bg-[var(--background)]">
+                        {item.current && <span className="absolute h-full w-full animate-ping rounded-full bg-primary/60" />}
+                    </span>
+                    <div className="card card-hover p-5 md:p-6">{renderItem(item)}</div>
+                </motion.li>
+            ))}
+        </ol>
     </div>
 );
 
@@ -123,32 +114,23 @@ const Experience = ({ experience = [], education = [] }) => {
     if (!hasExperience && !hasEducation) return null;
 
     const both = hasExperience && hasEducation;
+    const title = both ? <>Experience &amp; <span className="text-gradient">Education</span></>
+        : hasExperience ? <>Where I've <span className="text-gradient">worked</span></>
+            : <>My <span className="text-gradient">education</span></>;
 
     return (
-        <section id="experience" className="relative px-4 md:px-6">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mb-12 md:mb-16"
-            >
-                <div className="inline-block px-3 md:px-4 py-1 md:py-1.5 glass rounded-full mb-6 md:mb-8 border-0">
-                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.4em] text-primary">Career Path</span>
-                </div>
-                <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white font-outfit tracking-tighter leading-none">
-                    {both ? <>Experience <span className="text-gradient">&amp; Education</span></>
-                        : hasExperience ? <>Work <span className="text-gradient">Experience</span></>
-                            : <>My <span className="text-gradient">Education</span></>}
-                </h2>
-            </motion.div>
+        <section id="experience" className="section">
+            <div className="container-site">
+                <SectionHeading index="02" label="Journey" title={title} />
 
-            <div className={`grid grid-cols-1 gap-14 lg:gap-12 ${both ? 'lg:grid-cols-2' : ''}`}>
-                {hasExperience && (
-                    <Timeline title="Work Experience" icon={Briefcase} items={experience} renderItem={item => <ExperienceCard item={item} />} />
-                )}
-                {hasEducation && (
-                    <Timeline title="Education" icon={GraduationCap} items={education} renderItem={item => <EducationCard item={item} />} />
-                )}
+                <div className={`grid grid-cols-1 gap-14 ${both ? 'lg:grid-cols-2 lg:gap-10' : 'max-w-3xl'}`}>
+                    {hasExperience && (
+                        <Timeline title="Work Experience" icon={Briefcase} items={experience} renderItem={(item) => <ExperienceCard item={item} />} />
+                    )}
+                    {hasEducation && (
+                        <Timeline title="Education" icon={GraduationCap} items={education} renderItem={(item) => <EducationCard item={item} />} />
+                    )}
+                </div>
             </div>
         </section>
     );
