@@ -36,7 +36,7 @@ const AnimatedBackground = () => {
       className="fixed inset-0 -z-50 overflow-hidden pointer-events-none"
     >
       {/* Base Background */}
-      <div className="absolute inset-0 bg-slate-950" />
+      <div className="absolute inset-0 bg-zinc-950" />
 
       {/* Animated Mesh Gradient */}
       <motion.div
@@ -74,7 +74,7 @@ const AnimatedBackground = () => {
         }}
         className="absolute -top-[15%] -left-[10%] w-[75%] h-[75%] rounded-full blur-[130px]"
         style={{
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%)',
         }}
       />
 
@@ -92,7 +92,7 @@ const AnimatedBackground = () => {
         }}
         className="absolute -bottom-[15%] -right-[10%] w-[70%] h-[70%] rounded-full blur-[115px]"
         style={{
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(34, 211, 238, 0.08) 0%, transparent 70%)',
         }}
       />
 

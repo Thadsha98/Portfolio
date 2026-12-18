@@ -131,24 +131,29 @@ export default function SkillsManager() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto min-h-screen">
+    <div className="admin-page">
       <NavBar />
 
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="page-header">
+        <h1 className="page-title">Skills &amp; Technologies</h1>
+        <div className="text-sm text-zinc-400">Manage what you're great at</div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         {/* Left Column: Skills */}
-        <div className="bg-slate-900/50 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="panel">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-semibold text-white flex items-center gap-2">
               <span className="w-1 h-6 bg-emerald-500 rounded-full"></span>
               Skills (Core)
             </h3>
-            <span className="text-xs text-slate-400 px-2 py-1 bg-white/5 rounded-full border border-white/5">{skills.length} Items</span>
+            <span className="text-xs text-zinc-400 px-2 py-1 bg-white/5 rounded-full border border-white/5">{skills.length} Items</span>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-6">
             <input
-              className="flex-1 bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all placeholder:text-slate-600 disabled:opacity-50 min-w-0"
+              className="flex-1 bg-zinc-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all placeholder:text-zinc-600 disabled:opacity-50 min-w-0"
               value={val}
               onChange={e => setVal(e.target.value)}
               placeholder="e.g. React.js, Node.js"
@@ -166,14 +171,14 @@ export default function SkillsManager() {
 
           <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
             {skills.length === 0 && (
-              <div className="text-center py-10 text-slate-500 text-sm border-2 border-dashed border-slate-800 rounded-xl">
+              <div className="text-center py-10 text-zinc-500 text-sm border-2 border-dashed border-zinc-800 rounded-xl">
                 No skills added yet.
               </div>
             )}
             {skills.map(s => (
-              <div key={s.id} className="group flex items-center justify-between bg-slate-800/40 border border-white/5 p-3 rounded-xl hover:border-white/10 transition-all hover:bg-slate-800/60">
-                <div className="font-medium text-slate-200 ml-2">{s.name}</div>
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div key={s.id} className="group flex items-center justify-between bg-zinc-800/40 border border-white/5 p-3 rounded-xl hover:border-white/10 transition-all hover:bg-zinc-800/60">
+                <div className="font-medium text-zinc-200 ml-2">{s.name}</div>
+                <div className="flex gap-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                   <button onClick={() => editSkill(s)} className="p-2 text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                   </button>
@@ -187,18 +192,18 @@ export default function SkillsManager() {
         </div>
 
         {/* Right Column: Technologies */}
-        <div className="bg-slate-900/50 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="panel">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-semibold text-white flex items-center gap-2">
               <span className="w-1 h-6 bg-cyan-500 rounded-full"></span>
               Tools & Technologies
             </h3>
-            <span className="text-xs text-slate-400 px-2 py-1 bg-white/5 rounded-full border border-white/5">{technologies.length} Items</span>
+            <span className="text-xs text-zinc-400 px-2 py-1 bg-white/5 rounded-full border border-white/5">{technologies.length} Items</span>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-6">
             <input
-              className="flex-1 bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all placeholder:text-slate-600 disabled:opacity-50 min-w-0"
+              className="flex-1 bg-zinc-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all placeholder:text-zinc-600 disabled:opacity-50 min-w-0"
               value={techName}
               onChange={e => setTechName(e.target.value)}
               placeholder="e.g. VS Code, Git, Figma"
@@ -216,14 +221,14 @@ export default function SkillsManager() {
 
           <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
             {technologies.length === 0 && (
-              <div className="text-center py-10 text-slate-500 text-sm border-2 border-dashed border-slate-800 rounded-xl">
+              <div className="text-center py-10 text-zinc-500 text-sm border-2 border-dashed border-zinc-800 rounded-xl">
                 No technologies added yet.
               </div>
             )}
             {technologies.map(t => (
-              <div key={t.id} className="group flex items-center justify-between bg-slate-800/40 border border-white/5 p-3 rounded-xl hover:border-white/10 transition-all hover:bg-slate-800/60">
-                <div className="font-medium text-slate-200 ml-2">{t.name}</div>
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div key={t.id} className="group flex items-center justify-between bg-zinc-800/40 border border-white/5 p-3 rounded-xl hover:border-white/10 transition-all hover:bg-zinc-800/60">
+                <div className="font-medium text-zinc-200 ml-2">{t.name}</div>
+                <div className="flex gap-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                   <button onClick={() => editTech(t)} className="p-2 text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors" title="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                   </button>

@@ -18,7 +18,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <AnimatedBackground />
-      <Toaster toastOptions={{ duration: 2000, style: { background: '#334155', color: '#fff' } }} />
+      <Toaster toastOptions={{ duration: 2000, style: { background: "#18181b", color: "#fafafa", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", fontSize: "14px" } }} />
       <div className="relative z-10">
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />

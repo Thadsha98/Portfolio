@@ -176,39 +176,39 @@ export default function ProfileManager() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto min-h-screen">
+    <div className="admin-page">
       <NavBar />
 
-      <div className="mt-8 flex flex-col lg:flex-row gap-8">
+      <div className="flex flex-col lg:flex-row gap-6">
         {/* Left Side: Header & Info */}
-        <div className="lg:w-1/3 space-y-6">
-          <div className="sticky top-32">
-            <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Profile Manager</h1>
-            <p className="text-slate-400 text-sm mb-6">
+        <div className="lg:w-1/3 lg:min-w-[320px] space-y-6">
+          <div className="lg:sticky lg:top-8">
+            <h1 className="page-title mb-2">Profile Manager</h1>
+            <p className="text-zinc-400 text-sm mb-6">
               Update your personal information and biography. This information will be displayed on your portfolio's main landing area.
             </p>
 
-            <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl">
+            <div className="panel">
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-full bg-slate-800 border-2 border-indigo-500 overflow-hidden flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-zinc-800 border-2 border-violet-500 overflow-hidden flex items-center justify-center">
                   {photoPreview ? (
                     <img src={photoPreview} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-2xl font-bold text-slate-600">
+                    <span className="text-2xl font-bold text-zinc-600">
                       {firstName?.[0]}{lastName?.[0]}
                     </span>
                   )}
                 </div>
                 <div>
                   <div className="font-bold text-white text-lg">{firstName || 'User'} {lastName || ''}</div>
-                  <div className="text-indigo-400 text-sm">{position || 'No position set'}</div>
+                  <div className="text-violet-400 text-sm">{position || 'No position set'}</div>
                 </div>
               </div>
 
 
 
               <div className="mt-6 flex gap-3">
-                <button onClick={save} disabled={loading} className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-lg font-medium transition-colors shadow-lg shadow-indigo-500/20 disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2">
+                <button onClick={save} disabled={loading} className="flex-1 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white py-2.5 rounded-xl font-semibold transition-colors shadow-lg shadow-violet-500/20 disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center gap-2">
                   {loading ? (
                     <>
                       <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -223,7 +223,7 @@ export default function ProfileManager() {
               </div>
 
               <div className="mt-4 flex gap-3">
-                <button onClick={clearForm} className="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded-lg font-medium transition-colors text-sm">
+                <button onClick={clearForm} className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 py-2 rounded-lg font-medium transition-colors text-sm">
                   Clear
                 </button>
                 <button onClick={remove} className="flex-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 py-2 rounded-lg font-medium transition-colors text-sm">
@@ -235,70 +235,70 @@ export default function ProfileManager() {
         </div>
 
         {/* Right Side: Form */}
-        <div className="flex-1 bg-slate-900/50 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div className="flex-1 min-w-0 panel sm:p-8">
           <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-            <span className="w-1 h-6 bg-purple-500 rounded-full"></span>
+            <span className="w-1 h-6 bg-fuchsia-500 rounded-full"></span>
             Personal Details
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">First Name</label>
+              <label className="field-label">First Name</label>
               <input
                 value={firstName}
                 onChange={e => setFirstName(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="e.g. John"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Last Name</label>
+              <label className="field-label">Last Name</label>
               <input
                 value={lastName}
                 onChange={e => setLastName(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="e.g. Doe"
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Position / Title</label>
+              <label className="field-label">Position / Title</label>
               <input
                 value={position}
                 onChange={e => setPosition(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="e.g. Senior Full Stack Developer"
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Badge</label>
+              <label className="field-label">Hero Badge</label>
               <input
                 value={heroBadge}
                 onChange={e => setHeroBadge(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="e.g. Available For Tech Innovation"
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Intro</label>
+              <label className="field-label">Hero Intro</label>
               <textarea
                 value={heroIntro}
                 onChange={e => setHeroIntro(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-24"
+                className="field resize-none h-24"
                 placeholder="Short intro shown under your title on the home page..."
                 rows={3}
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">About Me</label>
+              <label className="field-label">About Me</label>
               <textarea
                 value={about}
                 onChange={e => setAbout(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-32"
+                className="field resize-none h-32"
                 placeholder="Write a brief professional biography..."
                 rows={4}
               />
@@ -307,112 +307,112 @@ export default function ProfileManager() {
             {/* Site Text */}
             <div className="md:col-span-2 pt-4 border-t border-white/5 mt-2">
               <h4 className="text-sm font-semibold text-white">Site Text</h4>
-              <p className="text-xs text-slate-500 mt-1">Leave a field empty to keep the default text shown in the placeholder.</p>
+              <p className="text-xs text-zinc-500 mt-1">Leave a field empty to keep the default text shown in the placeholder.</p>
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hero Background Text</label>
+              <label className="field-label">Hero Background Text</label>
               <input
                 value={heroBackgroundText}
                 onChange={e => setHeroBackgroundText(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="ENGINEER ARCHITECT CREATOR"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">About Photo Tag</label>
+              <label className="field-label">About Photo Tag</label>
               <input
                 value={aboutTag}
                 onChange={e => setAboutTag(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="System Designer"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Hire Me Button</label>
+              <label className="field-label">Hire Me Button</label>
               <input
                 value={hireMeText}
                 onChange={e => setHireMeText(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="Hire Me"
               />
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">About Quote</label>
+              <label className="field-label">About Quote</label>
               <textarea
                 value={aboutQuote}
                 onChange={e => setAboutQuote(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600 resize-none h-20"
+                className="field resize-none h-20"
                 placeholder="Technology is most powerful when it's invisible, empowering users through silent, scalable precision."
                 rows={2}
               />
-              <p className="text-xs text-slate-500">Quotation marks are added automatically.</p>
+              <p className="text-xs text-zinc-500">Quotation marks are added automatically.</p>
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Footer Text</label>
+              <label className="field-label">Footer Text</label>
               <input
                 value={footerText}
                 onChange={e => setFooterText(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="Crafted with Engineering Precision."
               />
-              <p className="text-xs text-slate-500">Shown after "© year Your Name."</p>
+              <p className="text-xs text-zinc-500">Shown after "© year Your Name."</p>
             </div>
 
             <div className="space-y-2 md:col-span-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Address / Location</label>
+              <label className="field-label">Address / Location</label>
               <input
                 value={address}
                 onChange={e => setAddress(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="e.g. San Francisco, CA"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Email Address</label>
+              <label className="field-label">Email Address</label>
               <input
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="contact@example.com"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Mobile Number</label>
+              <label className="field-label">Mobile Number</label>
               <input
                 value={mobile}
                 onChange={e => setMobile(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="field"
                 placeholder="+1 (555) 000-0000"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Date of Birth</label>
+              <label className="field-label">Date of Birth</label>
               <input
                 type="date"
                 value={dob}
                 onChange={e => setDob(e.target.value)}
-                className="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
+                className="w-full bg-zinc-800/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-500 transition-all"
               />
             </div>
 
             {/* Profile Image - Responsive Fix */}
             <div className="md:col-span-2 pt-4 border-t border-white/5 mt-4">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider block mb-3">Profile Image</label>
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center p-4 bg-slate-800/30 rounded-xl border border-dashed border-slate-600/50">
+              <label className="field-label block mb-3">Profile Image</label>
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center p-4 bg-zinc-800/30 rounded-xl border border-dashed border-zinc-600/50">
                 <div className="relative group shrink-0">
-                  <div className="w-24 h-24 bg-slate-700/50 rounded-full overflow-hidden flex items-center justify-center border-2 border-slate-600 group-hover:border-indigo-500 transition-colors shadow-lg">
+                  <div className="w-24 h-24 bg-zinc-700/50 rounded-full overflow-hidden flex items-center justify-center border-2 border-zinc-600 group-hover:border-violet-500 transition-colors shadow-lg">
                     {photoPreview ? (
                       <img src={photoPreview} alt="preview" className="object-cover w-full h-full" />
                     ) : (
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
                     )}
@@ -437,16 +437,16 @@ export default function ProfileManager() {
                       setPhotoFile(f)
                       setPhotoPreview(URL.createObjectURL(f))
                     }}
-                    className="block w-full text-sm text-slate-400
+                    className="block w-full text-sm text-zinc-400
                         file:mr-4 file:py-2.5 file:px-4
                         file:rounded-full file:border-0
                         file:text-sm file:font-semibold
-                        file:bg-indigo-500 file:text-white
-                        hover:file:bg-indigo-600
+                        file:bg-violet-500 file:text-white
+                        hover:file:bg-violet-600
                         cursor-pointer transition-all
                       "
                   />
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-zinc-500">
                     Supports JPG, PNG and WEBP. Recommended size: 500x500px.
                   </p>
                 </div>
@@ -455,11 +455,11 @@ export default function ProfileManager() {
 
             {/* Resume Upload - New Section */}
             <div className="md:col-span-2 pt-4 border-t border-white/5 mt-4">
-              <label className="text-xs font-medium text-slate-400 uppercase tracking-wider block mb-3">Curriculum Vitae (PDF)</label>
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center p-4 bg-slate-800/30 rounded-xl border border-dashed border-slate-600/50">
+              <label className="field-label block mb-3">Curriculum Vitae (PDF)</label>
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center p-4 bg-zinc-800/30 rounded-xl border border-dashed border-zinc-600/50">
                 <div className="relative group shrink-0">
-                  <div className="w-16 h-16 bg-slate-700/50 rounded-xl flex items-center justify-center border-2 border-slate-600 group-hover:border-indigo-500 transition-colors shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="w-16 h-16 bg-zinc-700/50 rounded-xl flex items-center justify-center border-2 border-zinc-600 group-hover:border-violet-500 transition-colors shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 011.414.586l4 4a1 1 0 01.586 1.414V19a2 2 0 01-2 2z" />
                     </svg>
                   </div>
@@ -475,19 +475,19 @@ export default function ProfileManager() {
                       setResumeFile(f)
                       setResumeName(f.name)
                     }}
-                    className="block w-full text-sm text-slate-400
+                    className="block w-full text-sm text-zinc-400
                         file:mr-4 file:py-2.5 file:px-4
                         file:rounded-full file:border-0
                         file:text-sm file:font-semibold
-                        file:bg-indigo-500 file:text-white
-                        hover:file:bg-indigo-600
+                        file:bg-violet-500 file:text-white
+                        hover:file:bg-violet-600
                         cursor-pointer transition-all
                       "
                   />
                   {resumePreview && !resumeFile && (
-                    <div className="mt-2 text-sm text-indigo-400 flex items-center gap-2">
-                      <span className="text-slate-500">Current:</span>
-                      <a href={resumePreview} target="_blank" rel="noopener noreferrer" className="underline hover:text-indigo-300 transition-colors flex items-center gap-1">
+                    <div className="mt-2 text-sm text-violet-400 flex items-center gap-2">
+                      <span className="text-zinc-500">Current:</span>
+                      <a href={resumePreview} target="_blank" rel="noopener noreferrer" className="underline hover:text-violet-300 transition-colors flex items-center gap-1">
                         {resumeName || 'View PDF'}
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -500,7 +500,7 @@ export default function ProfileManager() {
                       Selected: {resumeFile.name}
                     </div>
                   )}
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-zinc-500">
                     Upload your CV/Resume in PDF format.
                   </p>
                 </div>
@@ -508,6 +508,17 @@ export default function ProfileManager() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Mobile sticky save bar */}
+      <div className="lg:hidden sticky bottom-4 z-30 mt-6">
+        <button
+          onClick={save}
+          disabled={loading}
+          className="w-full rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3.5 font-semibold text-white shadow-2xl shadow-fuchsia-500/30 disabled:opacity-70"
+        >
+          {loading ? 'Saving...' : 'Save Changes'}
+        </button>
       </div>
     </div>
   )

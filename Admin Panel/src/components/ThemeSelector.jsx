@@ -113,6 +113,128 @@ const PALETTES = [
     secondary: '#0F172A',
     accent: '#06B6D4',
     text: '#04202E'
+  },
+  // Dark-site palettes — tuned for the portfolio's dark (#05070D) background:
+  // bright primaries (buttons use dark text on primary) and primary→secondary gradients
+  {
+    id: 'aurora',
+    label: 'Aurora (Site Default)',
+    desc: 'Cyan, indigo & mint — the original look',
+    background: '#05070D',
+    primary: '#22D3EE',
+    secondary: '#818CF8',
+    accent: '#34D399',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'electric-violet',
+    label: 'Electric Violet',
+    desc: 'Violet to pink with a cyan pop',
+    background: '#05070D',
+    primary: '#A78BFA',
+    secondary: '#F472B6',
+    accent: '#22D3EE',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'cyber-lime',
+    label: 'Cyber Lime',
+    desc: 'Energetic developer vibe',
+    background: '#05070D',
+    primary: '#A3E635',
+    secondary: '#22D3EE',
+    accent: '#FACC15',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'sunset-glow',
+    label: 'Sunset Glow',
+    desc: 'Warm orange to pink on dark',
+    background: '#05070D',
+    primary: '#FB923C',
+    secondary: '#F472B6',
+    accent: '#FDE047',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'mint-ocean',
+    label: 'Mint Ocean',
+    desc: 'Fresh teal & sky blue',
+    background: '#05070D',
+    primary: '#2DD4BF',
+    secondary: '#38BDF8',
+    accent: '#A7F3D0',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'royal-gold',
+    label: 'Royal Gold',
+    desc: 'Luxurious gold with lavender',
+    background: '#05070D',
+    primary: '#FACC15',
+    secondary: '#C084FC',
+    accent: '#FDE68A',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'coral-reef',
+    label: 'Coral Reef',
+    desc: 'Coral, peach & aqua — friendly',
+    background: '#05070D',
+    primary: '#FB7185',
+    secondary: '#FDBA74',
+    accent: '#5EEAD4',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'arctic-frost',
+    label: 'Arctic Frost',
+    desc: 'Icy blue & soft lilac — calm',
+    background: '#05070D',
+    primary: '#7DD3FC',
+    secondary: '#C4B5FD',
+    accent: '#E0F2FE',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'matrix',
+    label: 'Matrix Green',
+    desc: 'Terminal-inspired greens',
+    background: '#05070D',
+    primary: '#4ADE80',
+    secondary: '#2DD4BF',
+    accent: '#BEF264',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'rose-quartz',
+    label: 'Rose Quartz',
+    desc: 'Soft pink & champagne — elegant',
+    background: '#05070D',
+    primary: '#FDA4AF',
+    secondary: '#FCD34D',
+    accent: '#F9A8D4',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'blueprint',
+    label: 'Blueprint',
+    desc: 'Professional blue-violet',
+    background: '#05070D',
+    primary: '#60A5FA',
+    secondary: '#A78BFA',
+    accent: '#38BDF8',
+    text: '#E5E7EB'
+  },
+  {
+    id: 'lava',
+    label: 'Lava Flow',
+    desc: 'Bold red, orange & amber',
+    background: '#05070D',
+    primary: '#F87171',
+    secondary: '#FB923C',
+    accent: '#FBBF24',
+    text: '#E5E7EB'
   }
 ]
 
@@ -182,20 +304,20 @@ export default function ThemeSelector() {
   }
 
   return (
-    <div className="bg-slate-900/50 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
+    <div className="panel">
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-xl font-semibold text-white flex items-center gap-2">
           <span className="w-1 h-6 bg-pink-500 rounded-full"></span>
           Color Palettes
         </h3>
-        <span className="text-xs text-slate-400 px-3 py-1 rounded-full bg-white/5 border border-white/5">
+        <span className="text-xs text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/5">
           {editablePalettes.length} Presets
         </span>
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-500"></div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -203,8 +325,8 @@ export default function ThemeSelector() {
             <div
               key={p.id}
               className={`relative group p-4 rounded-xl border transition-all duration-300 hover:shadow-lg ${active === p.id
-                ? 'bg-indigo-500/10 border-indigo-500/50 shadow-indigo-500/10'
-                : 'bg-slate-800/40 border-white/5 hover:border-white/10 hover:bg-slate-800/60'}`}
+                ? 'bg-violet-500/10 border-violet-500/50 shadow-violet-500/10'
+                : 'bg-zinc-800/40 border-white/5 hover:border-white/10 hover:bg-zinc-800/60'}`}
             >
               {/* Active Indicator Icon - Fixed Positioning */}
               {active === p.id && (
@@ -227,12 +349,12 @@ export default function ThemeSelector() {
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div>
                   <div className="font-semibold text-white text-sm">{p.label}</div>
-                  <div className="text-xs text-slate-400">{p.desc}</div>
+                  <div className="text-xs text-zinc-400">{p.desc}</div>
                 </div>
                 <div className="flex gap-1">
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleEdit(p.id); }}
-                    className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                    className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                     title={p.editing ? "Done" : "Edit Colors"}
                   >
                     {p.editing ? (
@@ -248,7 +370,7 @@ export default function ThemeSelector() {
                   {p.editing && (
                     <button
                       onClick={(e) => { e.stopPropagation(); resetPalette(p.id); }}
-                      className="p-1.5 text-slate-400 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
+                      className="p-1.5 text-zinc-400 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
                       title="Reset details"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -263,8 +385,8 @@ export default function ThemeSelector() {
               {p.editing ? (
                 <div className="mt-4 pt-4 border-t border-white/5 grid gap-3 animate-fade-in">
                   <div className="grid grid-cols-2 gap-2">
-                    <input value={p.label} onChange={e => updatePaletteField(p.id, 'label', e.target.value)} className="col-span-2 text-xs bg-slate-900/50 border border-white/10 rounded px-2 py-1.5 text-white focus:border-indigo-500 outline-none" placeholder="Label name" />
-                    <input value={p.desc} onChange={e => updatePaletteField(p.id, 'desc', e.target.value)} className="col-span-2 text-xs bg-slate-900/50 border border-white/10 rounded px-2 py-1.5 text-white focus:border-indigo-500 outline-none" placeholder="Description" />
+                    <input value={p.label} onChange={e => updatePaletteField(p.id, 'label', e.target.value)} className="col-span-2 text-xs bg-zinc-900/50 border border-white/10 rounded px-2 py-1.5 text-white focus:border-violet-500 outline-none" placeholder="Label name" />
+                    <input value={p.desc} onChange={e => updatePaletteField(p.id, 'desc', e.target.value)} className="col-span-2 text-xs bg-zinc-900/50 border border-white/10 rounded px-2 py-1.5 text-white focus:border-violet-500 outline-none" placeholder="Description" />
                   </div>
 
                   <div className="space-y-2">
@@ -276,8 +398,8 @@ export default function ThemeSelector() {
                       { key: 'text', label: 'Txt' },
                     ].map((color) => (
                       <div key={color.key} className="flex items-center gap-2">
-                        <span className="text-[10px] w-6 text-slate-500 uppercase font-bold">{color.label}</span>
-                        <div className="relative flex-1 flex items-center bg-slate-900/50 rounded border border-white/10 p-1">
+                        <span className="text-[10px] w-6 text-zinc-500 uppercase font-bold">{color.label}</span>
+                        <div className="relative flex-1 flex items-center bg-zinc-900/50 rounded border border-white/10 p-1">
                           <input
                             type="color"
                             value={p[color.key] || '#ffffff'}
@@ -287,7 +409,7 @@ export default function ThemeSelector() {
                           <input
                             value={p[color.key] || ''}
                             onChange={e => updatePaletteField(p.id, color.key, e.target.value)}
-                            className="flex-1 bg-transparent border-none text-xs text-slate-300 ml-2 focus:outline-none font-mono"
+                            className="flex-1 bg-transparent border-none text-xs text-zinc-300 ml-2 focus:outline-none font-mono"
                           />
                         </div>
                       </div>
@@ -302,7 +424,7 @@ export default function ThemeSelector() {
                     className={`w-full py-2 rounded-lg text-xs font-semibold transition-all duration-200 
                        ${active === p.id
                         ? 'bg-emerald-500/10 text-emerald-400 cursor-default border border-emerald-500/20'
-                        : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'}`}
+                        : 'bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-500/20'}`}
                   >
                     {active === p.id ? 'Active Theme' : 'Apply Theme'}
                   </button>
